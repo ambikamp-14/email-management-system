@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ folder|title }} | MailDesk{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>{{ folder|title }}</h1>
+
+        <p>Manage your {{ folder }} emails.</p>
+
+    </div>
+
+    {% if folder != 'trash' %}
+
+        <a href="{% url 'compose' %}"
+           class="primary-button">
+
+            Compose
+
+        </a>
+
+    {% endif %}
+
+</div>
+
+
+<div class="content-card">
+
+    {% if emails %}
+
+        {% for email in emails %}
+
+            <div class="email-row">
+
+                <a href="{% url 'toggle_star' email.id %}"
+                   class="star-button">
+
+                    {% if email.starred %}
+
+                        ★
+
+                    {% else %}
+
+                        ☆
+
+                    {% endif %}
+
+                </a>
+
+                <div class="email-avatar">
+
+                    {{ email.sender|first|upper }}
+
+                </div>
+
+                <div class="email-info">
+
+                    <a href="{% url 'email_detail' email.id %}">
+
+                        <strong>
+
+                            {% if email.folder == 'sent' %}
+
+                                To: {{ email.recipient }}
+
+                            {% else %}
+
+                                {{ email.sender }}
+
+                            {% endif %}
+
+                        </strong>
+
+                        <span class="email-subject">
+
+                            {{ email.subject|default:"No Subject" }}
+
+                        </span>
+
+                    </a>
+
+                    <p>
+                        {{ email.body|truncatechars:100 }}
+                    </p>
+
+                </div>
+
+                <div class="email-date">
+
+                    {{ email.created_at|date:"M d, Y" }}
+
+                </div>
+
+                <div class="email-actions">
+
+                    {% if folder == 'trash' %}
+
+                        <a href="{% url 'restore_email' email.id %}"
+                           title="Restore">
+
+                            Restore
+
+                        </a>
+
+                        <a href="{% url 'permanent_delete' email.id %}"
+                           title="Permanently delete">
+
+                            Delete
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'archive_email' email.id %}"
+                           title="Archive">
+
+                            Archive
+
+                        </a>
+
+                        <a href="{% url 'delete_email' email.id %}"
+                           title="Delete">
+
+                            Delete
+
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No emails found</h3>
+
+            <p>This folder is currently empty.</p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ email.subject }} | MailDesk{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>{{ email.subject|default:"No Subject" }}</h1>
+
+        <p>Email details</p>
+
+    </div>
+
+</div>
+
+
+<div class="content-card detail-card">
+
+    <div class="detail-header">
+
+        <div class="email-avatar large-avatar">
+
+            {{ email.sender|first|upper }}
+
+        </div>
+
+        <div>
+
+            <h3>{{ email.sender }}</h3>
+
+            <p>To: {{ email.recipient }}</p>
+
+            <small>
+                {{ email.created_at|date:"F d, Y - h:i A" }}
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="detail-subject">
+
+        <strong>Subject:</strong>
+
+        {{ email.subject|default:"No Subject" }}
+
+    </div>
+
+
+    <div class="detail-body">
+
+        {{ email.body|linebreaks }}
+
+    </div>
+
+
+    <div class="detail-actions">
+
+        <a href="{% url 'toggle_star' email.id %}"
+           class="secondary-button">
+
+            {% if email.starred %}
+
+                Remove Star
+
+            {% else %}
+
+                Add Star
+
+            {% endif %}
+
+        </a>
+
+        <a href="{% url 'archive_email' email.id %}"
+           class="secondary-button">
+
+            Archive
+
+        </a>
+
+        <a href="{% url 'delete_email' email.id %}"
+           class="secondary-button">
+
+            Move to Trash
+
+        </a>
+
+        <a href="{% url 'inbox' %}"
+           class="secondary-button">
+
+            Back
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

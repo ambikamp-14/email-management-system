@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Compose | MailDesk{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Compose Email</h1>
+
+        <p>Create and send a new message.</p>
+
+    </div>
+
+</div>
+
+
+<div class="content-card compose-card">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+
+            <label>Recipient</label>
+
+            {{ form.recipient }}
+
+            {% for error in form.recipient.errors %}
+
+                <small class="error">{{ error }}</small>
+
+            {% endfor %}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Subject</label>
+
+            {{ form.subject }}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Category</label>
+
+            {{ form.category }}
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>Message</label>
+
+            {{ form.body }}
+
+        </div>
+
+
+        <div class="compose-actions">
+
+            <button type="submit"
+                    name="action"
+                    value="send"
+                    class="primary-button">
+
+                Send Email
+
+            </button>
+
+            <button type="submit"
+                    name="action"
+                    value="draft"
+                    class="secondary-button">
+
+                Save Draft
+
+            </button>
+
+            <a href="{% url 'dashboard' %}"
+               class="secondary-button">
+
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

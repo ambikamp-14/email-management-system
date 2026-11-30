@@ -1,0 +1,153 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | MailDesk{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Dashboard</h1>
+
+        <p>Welcome back, {{ request.user.username }}.</p>
+
+    </div>
+
+    <a href="{% url 'compose' %}"
+       class="primary-button">
+
+        Compose Email
+
+    </a>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <span class="stat-label">Inbox</span>
+
+        <h2>{{ inbox_count }}</h2>
+
+        <p>Total inbox messages</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <span class="stat-label">Sent</span>
+
+        <h2>{{ sent_count }}</h2>
+
+        <p>Messages sent</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <span class="stat-label">Drafts</span>
+
+        <h2>{{ draft_count }}</h2>
+
+        <p>Saved drafts</p>
+
+    </div>
+
+    <div class="stat-card">
+
+        <span class="stat-label">Unread</span>
+
+        <h2>{{ unread_count }}</h2>
+
+        <p>Unread inbox messages</p>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT EMAILS -->
+
+<div class="content-card">
+
+    <div class="card-header">
+
+        <h2>Recent Emails</h2>
+
+        <a href="{% url 'inbox' %}">
+            View Inbox
+        </a>
+
+    </div>
+
+    {% if recent_emails %}
+
+        <div class="email-table">
+
+            {% for email in recent_emails %}
+
+                <div class="email-row">
+
+                    <div class="email-avatar">
+
+                        {{ email.sender|first|upper }}
+
+                    </div>
+
+                    <div class="email-info">
+
+                        <strong>
+                            {{ email.sender }}
+                        </strong>
+
+                        <a href="{% url 'email_detail' email.id %}">
+
+                            {{ email.subject|default:"No Subject" }}
+
+                        </a>
+
+                        <p>
+                            {{ email.body|truncatechars:80 }}
+                        </p>
+
+                    </div>
+
+                    <div class="email-date">
+
+                        {{ email.created_at|date:"M d" }}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No emails yet</h3>
+
+            <p>Your email activity will appear here.</p>
+
+            <a href="{% url 'compose' %}"
+               class="primary-button">
+
+                Write your first email
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

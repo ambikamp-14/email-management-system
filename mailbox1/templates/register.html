@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | MailDesk{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <div class="brand auth-brand">
+
+            <div class="brand-icon">M</div>
+
+            <h2>MailDesk</h2>
+
+        </div>
+
+        <h1>Create Account</h1>
+
+        <p>Register to manage your emails.</p>
+
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+
+                        <small class="error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+
+            <button type="submit"
+                    class="primary-button full-width">
+
+                Create Account
+
+            </button>
+
+        </form>
+
+
+        <p class="auth-footer">
+
+            Already registered?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

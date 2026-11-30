@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Contacts | MailDesk{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1>Contacts</h1>
+
+        <p>Manage your saved contacts.</p>
+
+    </div>
+
+</div>
+
+
+<div class="contacts-layout">
+
+    <!-- ADD CONTACT -->
+
+    <div class="content-card">
+
+        <h2>Add Contact</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="form-group">
+
+                    <label>{{ field.label }}</label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+
+                        <small class="error">
+                            {{ error }}
+                        </small>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit"
+                    class="primary-button">
+
+                Add Contact
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- CONTACT LIST -->
+
+    <div class="content-card">
+
+        <h2>Saved Contacts</h2>
+
+        {% for contact in contacts %}
+
+            <div class="contact-row">
+
+                <div class="email-avatar">
+
+                    {{ contact.name|first|upper }}
+
+                </div>
+
+                <div class="contact-info">
+
+                    <strong>{{ contact.name }}</strong>
+
+                    <p>{{ contact.email }}</p>
+
+                    <small>{{ contact.phone }}</small>
+
+                </div>
+
+                <a href="{% url 'delete_contact' contact.id %}"
+                   class="delete-link">
+
+                    Delete
+
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <p>No contacts saved yet.</p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,219 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}MailDesk{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <h2>MailDesk</h2>
+        </div>
+
+        <a href="{% url 'compose' %}"
+           class="compose-button">
+
+            + Compose
+
+        </a>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">MAIL</p>
+
+            <a href="{% url 'dashboard' %}"
+               class="nav-link">
+
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="{% url 'inbox' %}"
+               class="nav-link">
+
+                <span>Inbox</span>
+
+            </a>
+
+            <a href="{% url 'sent' %}"
+               class="nav-link">
+
+                <span>Sent</span>
+
+            </a>
+
+            <a href="{% url 'drafts' %}"
+               class="nav-link">
+
+                <span>Drafts</span>
+
+            </a>
+
+            <a href="{% url 'starred' %}"
+               class="nav-link">
+
+                <span>Starred</span>
+
+            </a>
+
+            <a href="{% url 'archive' %}"
+               class="nav-link">
+
+                <span>Archive</span>
+
+            </a>
+
+            <a href="{% url 'trash' %}"
+               class="nav-link">
+
+                <span>Trash</span>
+
+            </a>
+
+            <p class="nav-heading">MANAGE</p>
+
+            <a href="{% url 'contacts' %}"
+               class="nav-link">
+
+                <span>Contacts</span>
+
+            </a>
+
+            <a href="{% url 'profile' %}"
+               class="nav-link">
+
+                <span>Profile</span>
+
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="user-info">
+
+                <div class="avatar">
+
+                    {{ request.user.username|first|upper }}
+
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ request.user.username }}
+                    </strong>
+
+                    <small>
+                        {{ request.user.email }}
+                    </small>
+
+                </div>
+
+            </div>
+
+            <a href="{% url 'logout' %}"
+               class="logout-link">
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button id="menuToggle"
+                    class="menu-toggle">
+
+                ☰
+
+            </button>
+
+            <form action="{% url 'inbox' %}"
+                  method="GET"
+                  class="search-box">
+
+                <input type="text"
+                       name="q"
+                       placeholder="Search emails..."
+                       value="{{ search_query|default:'' }}">
+
+                <button type="submit">
+
+                    Search
+
+                </button>
+
+            </form>
+
+            <div class="topbar-user">
+
+                {{ request.user.username }}
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message-alert">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            {% block content %}
+
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>
